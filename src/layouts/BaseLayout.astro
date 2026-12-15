@@ -7,6 +7,7 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  isProject?: boolean;
   /** Structured data for this page. Only pages that are *about* Dogus should
       carry Person markup, so it is opt-in rather than emitted site-wide. */
   jsonLd?: Record<string, unknown>;
@@ -58,7 +59,7 @@ const ogImage = new URL(image, Astro.site);
     </script>
   </head>
   <body>
-    <Header />
+    <Header isProject={Astro.props.isProject} />
     <main>
       <slot />
     </main>

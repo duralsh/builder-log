@@ -1,22 +1,29 @@
 ---
 const year = new Date().getFullYear();
 
+const showTimeline = Astro.url.pathname.replace(/\/+$/, "") === "/cv";
 const columns = [
   {
-    title: "Site",
+    title: "Work",
     links: [
-      { label: "Home", href: "/" },
-      { label: "CV", href: "/cv" },
       { label: "Projects", href: "/projects" },
-      { label: "All Posts", href: "/posts" },
+      { label: "CV", href: "/cv" },
+      { label: "Workshops", href: "/projects/ai-workshops" },
+    ],
+  },
+  {
+    title: "Writing",
+    links: [
+      { label: "All writing", href: "/posts" },
+      { label: "Posts & projects RSS", href: "/rss.xml" },
     ],
   },
   {
     title: "Hobbies",
     links: [
-      { label: "Hobbies", href: "/hobbies" },
-      { label: "Cabinet", href: "/hobbies/coins/collection" },
-      { label: "Board", href: "/hobbies/coins/board" },
+      { label: "All hobbies", href: "/hobbies" },
+      { label: "Coin catalogue", href: "/hobbies/coins/collection" },
+      { label: "Photo board", href: "/hobbies/coins/board" },
       { label: "Reading", href: "/hobbies/reading" },
     ],
   },
@@ -44,17 +51,19 @@ const milestones = [
 
 <footer>
   <div class="container foot">
-    <ol class="timeline" aria-label="Career timeline">
-      {
-        milestones.map((m) => (
-          <li>
-            <b>{m.year}</b>
-            <span class="stage">{m.stage}</span>
-            <span class="detail">{m.detail}</span>
-          </li>
-        ))
-      }
-    </ol>
+    {showTimeline && (
+      <ol class="timeline" aria-label="Career timeline">
+        {
+          milestones.map((m) => (
+            <li>
+              <b>{m.year}</b>
+              <span class="stage">{m.stage}</span>
+              <span class="detail">{m.detail}</span>
+            </li>
+          ))
+        }
+      </ol>
+    )}
 
     <div class="footer-cols">
       {
@@ -79,7 +88,7 @@ const milestones = [
     </div>
 
     <p class="fine">
-      <span>Head of AI at AVILOO. Engineering, fintech, and product background, now all-in on AI. Vienna, Austria.</span>
+      <a href="/">Dogus Ural · Vienna, Austria</a>
       <span>© {year} Dogus Ural · Built with Astro</span>
     </p>
   </div>
@@ -92,7 +101,7 @@ const milestones = [
 
   .foot {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: end;
     gap: 2.2rem 4rem;
     padding: 1.4rem 0 2.2rem;
@@ -174,14 +183,14 @@ const milestones = [
   .detail {
     display: block;
     margin-top: 2px;
-    color: var(--ink-3);
+    color: var(--ink-2);
     font-size: 12px;
     letter-spacing: 0.02em;
   }
 
   .footer-cols {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
   }
 
@@ -221,15 +230,9 @@ const milestones = [
     justify-content: space-between;
     gap: 0.4rem 1.5rem;
     margin: 0;
-    color: var(--ink-3);
+    color: var(--ink-2);
     font-size: 11.5px;
     letter-spacing: 0.03em;
-  }
-
-  @media (max-width: 860px) {
-    .foot {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 
   /* Five stages will not fit across a phone, so the rail turns vertical. */
@@ -269,6 +272,7 @@ const milestones = [
     }
 
     .footer-cols {
+      grid-template-columns: repeat(2, 1fr);
       gap: 1rem;
     }
   }

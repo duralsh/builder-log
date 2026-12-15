@@ -73,7 +73,9 @@ const chipsFor = (project: (typeof projects)[number]): Chip[] => {
 >
   <section class="section">
     <div class="container">
-      <PageHead title="Things I Build" />
+      <PageHead title="Things I Build">
+        <a class="btn btn-primary" href="/cv">View CV</a>
+      </PageHead>
       <ul class="project-list">
         {
           projects.map((project) => {

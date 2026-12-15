@@ -21,7 +21,7 @@ const { post } = Astro.props as Props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={`${post.data.title} | Dogus Ural`} description={post.data.excerpt}>
+<BaseLayout title={`${post.data.title} | Dogus Ural`} description={post.data.excerpt} isProject={post.data.tags.includes("project")}>
   <section class="section">
     <article class="container post">
       {post.data.cover && <img src={post.data.cover} alt={post.data.title} class="cover-img post-cover" loading="lazy" decoding="async" />}

@@ -31,46 +31,37 @@ import { PERSON } from "../lib/person";
       </div>
 
       <div class="features">
-        <section>
-          <h2><a href="/projects"><span><Shape kind="circle" color="blue" /></span>Work</a></h2>
-          <a class="feature" href="/projects/vigil">
-            <div class="art vigil">
-              <img src="/covers/vigil-mark.png" width="128" height="128" alt="" />
-            </div>
-            <h3>Vigil</h3>
-            <p>I built Vigil to help me decide when to train and when to rest.</p>
-          </a>
-          <div class="more"><a href="/projects">All projects</a><a href="/cv">View CV</a></div>
-        </section>
+        <a class="feature" href="/projects">
+          <h2><span><Shape kind="circle" color="blue" /></span>Work</h2>
+          <div class="art vigil">
+            <img src="/covers/vigil-mark.png" width="128" height="128" alt="" />
+          </div>
+          <h3>Things I build</h3>
+          <p>Apps for training and learning German, AI workshops and fintech projects.</p>
+        </a>
 
-        <section>
-          <h2><a href="/posts"><span><Shape kind="square" color="red" /></span>Writing</a></h2>
-          <a class="feature" href="/posts/ai-workshop-2-why-your-prompts-suck">
-            <div class="art prompts">
-              <svg viewBox="0 0 220 140" aria-hidden="true">
-                <path fill="#111" d="M80 59h139v63h-16v18l-24-18H80z" />
-                <path fill="#f1ead8" d="M1 0h142v80H48l-26 21V80H1z" />
-                <path stroke="#111" stroke-width="9" fill="none" d="m33 21 23 19-23 19m34-3h40" />
-                <path fill="#f1ead8" d="M128 96h13v13h-13zm25 0h13v13h-13zm25 0h13v13h-13z" />
-              </svg>
-            </div>
-            <h3>Why your prompts suck</h3>
-            <p>Six common mistakes and a rewrite using a real battery warranty.</p>
-          </a>
-          <div class="more"><a href="/posts">All writing</a></div>
-        </section>
+        <a class="feature" href="/posts">
+          <h2><span><Shape kind="square" color="red" /></span>Writing</h2>
+          <div class="art prompts">
+            <svg viewBox="0 0 220 140" aria-hidden="true">
+              <path fill="#111" d="M80 59h139v63h-16v18l-24-18H80z" />
+              <path fill="#f1ead8" d="M1 0h142v80H48l-26 21V80H1z" />
+              <path stroke="#111" stroke-width="9" fill="none" d="m33 21 23 19-23 19m34-3h40" />
+              <path fill="#f1ead8" d="M128 96h13v13h-13zm25 0h13v13h-13zm25 0h13v13h-13z" />
+            </svg>
+          </div>
+          <h3>Notes and workshops</h3>
+          <p>How I teach teams to use AI and what I learned launching products at Arena.</p>
+        </a>
 
-        <section>
-          <h2><a href="/hobbies"><span><Shape kind="triangle" color="yellow" /></span>Hobbies</a></h2>
-          <a class="feature" href="/hobbies/coins/athens-tetradrachm-classical">
-            <div class="art owl">
-              <img src="/coins/athens-tetradrachm-classical.webp" width="800" height="403" alt="Athena and her owl on opposite faces of the coin" />
-            </div>
-            <h3>The Athenian owl</h3>
-            <p>A silver tetradrachm from my collection, struck in Athens around 454–404 BC.</p>
-          </a>
-          <div class="more"><a href="/hobbies">All hobbies</a></div>
-        </section>
+        <a class="feature" href="/hobbies/coins/collection">
+          <h2><span><Shape kind="triangle" color="yellow" /></span>Coins</h2>
+          <div class="art owl">
+            <img src="/coins/athens-tetradrachm-classical.webp" width="800" height="403" alt="Athena and her owl on opposite faces of the coin" />
+          </div>
+          <h3>My ancient coin collection</h3>
+          <p>Explore both sides of each coin and see where it was minted on the map.</p>
+        </a>
       </div>
 
       <div class="closing">
@@ -244,37 +235,28 @@ import { PERSON } from "../lib/person";
     padding-bottom: clamp(3rem, 6vw, 5rem);
   }
 
-  .features section {
-    display: flex;
-    flex-direction: column;
+  .feature {
+    display: block;
     border-top: 5px solid var(--ink);
+    text-decoration: none;
   }
 
   .features h2 {
     margin: 0;
-  }
-
-  .features h2 a {
     display: flex;
     align-items: center;
     gap: 0.3em;
     padding: 0.45em 0;
-    text-decoration: none;
   }
 
   .features h2 span {
     width: 0.94em;
   }
 
-  .features h2 a::after {
+  .features h2::after {
     content: "→";
     margin-left: auto;
     font-size: 0.8em;
-  }
-
-  .feature {
-    display: block;
-    text-decoration: none;
   }
 
   .art {
@@ -335,7 +317,7 @@ import { PERSON } from "../lib/person";
     text-wrap: balance;
   }
 
-  .feature:hover h3 {
+  .feature:is(:hover, :focus-visible) h3 {
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
@@ -343,22 +325,6 @@ import { PERSON } from "../lib/person";
   .feature p {
     text-wrap: pretty;
     margin-bottom: 0.5rem;
-  }
-
-  .more {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.5rem;
-    margin-top: auto;
-    font-size: 0.95rem;
-    font-weight: 700;
-    text-transform: lowercase;
-  }
-
-  .more a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
   }
 
   /* The two closing panels stand side by side at one height. */
@@ -539,9 +505,8 @@ import { PERSON } from "../lib/person";
       margin: 0;
     }
 
-    .more {
-      margin-left: calc(35% + 1rem);
-      column-gap: 1rem;
+    .feature h2 {
+      grid-column: 1 / -1;
     }
 
     .portrait-frame,

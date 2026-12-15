@@ -18,6 +18,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post } = Astro.props as Props;
+if (post.data.projectPage) return Astro.redirect(post.data.projectPage, 301);
 const { Content } = await render(post);
 ---
 

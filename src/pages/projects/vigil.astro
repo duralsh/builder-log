@@ -1,0 +1,253 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const vigil = await getEntry("posts", "vigil");
+const live = vigil?.data.links?.find((link: { label: string }) => link.label === "Live");
+if (!vigil || !live) throw new Error("Missing Vigil project or app link");
+
+const screens = [
+  {
+    id: "trainer",
+    title: "Coach",
+    heading: "What can I fit into 20 minutes?",
+    text: "In this example, I did goblet squats yesterday, but I haven’t done a pulling exercise in a week. The coach asks if I have a resistance band for face pulls.",
+    alt: "Vigil recommends training today and asks about a resistance band after checking the last week of sessions.",
+    height: 1624,
+  },
+  {
+    id: "body",
+    title: "Body map",
+    heading: "Where did those sets go?",
+    text: "I can rotate the model and pick a muscle to see which exercises worked it. Here, the quads have nine sets over 28 days. Yesterday’s three sets of goblet squats are part of that total.",
+    alt: "Vigil’s 3D muscle map with the quadriceps highlighted and nine sets recorded over 28 days.",
+    height: 1624,
+  },
+  {
+    id: "progress",
+    title: "Progress",
+    heading: "What did I actually do?",
+    text: "Each square opens a day in the log. In these four weeks, 15 training days added up to 48 sets. I can compare that with the previous four weeks or dig into an individual workout.",
+    alt: "Training calendar, weekly activity and sets by body part, with 15 training days and 48 completed sets.",
+    height: 1870,
+  },
+];
+---
+
+<BaseLayout title="Vigil — Personal training app | Dogus Ural" description={vigil.data.excerpt} image="/vigil/trainer.webp">
+  <article class="container section">
+    <a class="back" href="/projects">← All projects</a>
+    <div class="tour">
+      <div class="intro">
+        <h1><img src="/covers/vigil-mark.png" alt="" width="128" height="128" />Vigil<span></span></h1>
+        <p class="lead">Should I train today or rest?</p>
+        <p>
+          I built Vigil because I kept asking myself that question. I wanted a coach that could look
+          back at my last few workouts, remember what equipment I have and explain its answer.
+        </p>
+        <div class="launch">
+          <a class="btn btn-primary" href={live.url} target="_blank" rel="noreferrer">Open Vigil ↗</a>
+          <small>Beta · Sign-in required</small>
+        </div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Explore Vigil screens" hidden>
+        {screens.map((screen, i) => (
+          <button type="button" aria-pressed={i === 0} aria-controls={screen.id}>{screen.title}</button>
+        ))}
+      </div>
+      {screens.map((screen, i) => (
+        <section class="panel" id={screen.id}>
+          <figure>
+            <a class="screen" href={`/vigil/${screen.id}.webp`} target="_blank" rel="noreferrer" aria-label={`Open full-size ${screen.title} screenshot in a new tab`}>
+              <img src={`/vigil/${screen.id}.webp`} width="2080" height={screen.height} alt={screen.alt} loading={i === 0 ? "eager" : "lazy"} />
+            </a>
+            <figcaption>
+              <span>Demo account · Sample workouts and conversation</span>
+              <a href={`/vigil/${screen.id}.webp`} target="_blank" rel="noreferrer">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <div class="story">
+            <h2>{screen.heading}</h2>
+            <p>{screen.text}</p>
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <section class="decisions">
+      <h2>How I built it</h2>
+      <div>
+        <h3>Keep the plan and the log separate</h3>
+        <p>
+          Say the plan called for three sets and I stopped after two. I can tell the coach
+          “I skipped the last set.” Vigil keeps both numbers in SQLite. The charts count two,
+          and I can still see what I originally planned.
+        </p>
+        <h3>Give the coach and physio the same history</h3>
+        <p>
+          I can switch from planning a workout to asking the AI physio about a movement
+          without retelling my training history. Both read the same case file. I can open it
+          and correct what Vigil remembers about my goals, equipment and past injuries.
+        </p>
+        <h3>Make the map easy to check</h3>
+        <p>
+          I used Three.js to connect the exercises in the log to a rotating muscle map.
+          The shading shows how many sets worked a muscle. The list beside it gives the
+          exact count and works even when the 3D view can’t load.
+        </p>
+        <small>Vigil renders the <a href="https://www.z-anatomy.com/">Z-Anatomy</a> model, derived from BodyParts3D, with custom shading. Body map image licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</small>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<script>
+  const controls = document.querySelector<HTMLElement>(".tour .controls");
+  if (controls) {
+    const buttons = controls.querySelectorAll("button");
+    function select(active: HTMLButtonElement) {
+      buttons.forEach(button => {
+        const selected = button === active;
+        button.setAttribute("aria-pressed", String(selected));
+        const panel = document.getElementById(button.getAttribute("aria-controls")!);
+        if (panel) panel.hidden = !selected;
+      });
+    }
+    buttons.forEach(button => button.addEventListener("click", () => select(button)));
+    select(buttons[0]);
+    controls.closest(".tour")?.classList.add("interactive");
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .back, small, figcaption {
+    font-size: 0.88rem;
+    color: var(--ink-2);
+  }
+  .back, figcaption a {
+    font-weight: 700;
+    text-transform: lowercase;
+  }
+  .tour.interactive, .decisions {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    margin-top: 1.6rem;
+  }
+  h1 {
+    display: flex;
+    align-items: baseline;
+    font-size: clamp(4rem, 8vw, 7rem);
+    margin: 0 0 2.3rem;
+  }
+  h1 img {
+    align-self: center;
+    width: 0.97em;
+    height: auto;
+    margin-right: 0.18em;
+    background: var(--yellow);
+    border-radius: 50%;
+  }
+  h1 span {
+    width: 0.18em;
+    height: 0.18em;
+    margin-left: 0.05em;
+    border-radius: 50%;
+    background: var(--red);
+  }
+  p {
+    font-size: clamp(1rem, 1.35vw, 1.18rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+    max-width: 64ch;
+  }
+  .lead {
+    font-size: clamp(1.6rem, 2.8vw, 2.65rem);
+    line-height: 1.07;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  .launch, figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.1rem;
+  }
+  .launch { margin-top: 1.6rem; }
+  .controls:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 2px solid var(--ink);
+    border-bottom: none;
+  }
+  button {
+    border: 0;
+    padding: 0.5rem 0;
+    min-height: 48px;
+    background: var(--cream);
+    color: var(--ink);
+    font: 700 1rem var(--font-geo);
+    text-transform: lowercase;
+    cursor: pointer;
+  }
+  button + button { border-left: 2px solid var(--ink); }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+  button:hover { text-decoration: underline; text-underline-offset: 4px; }
+  button:focus-visible { outline-offset: -6px; outline-color: currentColor; }
+  figure { margin: 0; }
+  .story { margin-bottom: 2rem; }
+  .tour:not(.interactive) > * { margin-top: 2rem; }
+  @media (min-width: 841px) {
+    .tour.interactive {
+      grid-template-rows: auto auto 1fr;
+      row-gap: 0;
+    }
+    .interactive .panel:not([hidden]) { display: contents; }
+    .interactive .intro { grid-area: 1 / 1 / 3 / 2; }
+    .interactive .controls { grid-area: 1 / 2; }
+    .interactive figure { grid-area: 2 / 2 / 4 / 3; }
+    .interactive .story {
+      grid-area: 3 / 1;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--ink);
+      margin: 2rem 0 0;
+    }
+  }
+  .screen {
+    display: block;
+    border: 2px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
+    cursor: zoom-in;
+    background: #f3f4f1;
+  }
+  .screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin: 1rem 0 1.75rem;
+    justify-content: space-between;
+  }
+  .story h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    text-wrap: balance;
+  }
+  .decisions {
+    margin-top: clamp(2rem, 5vw, 5rem);
+    border-top: 6px solid var(--ink);
+    padding-top: 2rem;
+  }
+  h3 { margin-bottom: 0.65rem; }
+  p + h3 { margin-top: 2rem; }
+  @media (max-width: 840px) {
+    .tour.interactive, .decisions { grid-template-columns: 1fr; gap: 1.6rem; }
+    h1 { margin-bottom: 1.4rem; }
+    .launch { margin-top: 1rem; }
+    button, figcaption, small { font-size: 0.83rem; }
+  }
+</style>

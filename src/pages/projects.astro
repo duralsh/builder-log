@@ -55,6 +55,9 @@ const chipsFor = (project: (typeof projects)[number]): Chip[] => {
   const liveLink = project.data.links?.find((l) => l.label === "Live");
   const internalRoute = internalProjectRoutes[project.slug];
 
+  if (project.data.projectPage) {
+    chips.push({ href: project.data.projectPage, icon: "log", label: "Project tour", external: false });
+  }
   if (liveLink) chips.push({ href: liveLink.url, icon: "web", label: "Web app", external: true });
   for (const l of project.data.links ?? []) {
     if (l.label === "Live") continue;
